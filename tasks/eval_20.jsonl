@@ -1,0 +1,20 @@
+{"id":"t01","task":"A bat and a ball cost 1.10 in total. The bat costs 1.00 more than the ball. How much does the ball cost? Output just the number.","expect":"0.05"}
+{"id":"t02","task":"If it takes 5 machines 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets? Output just the number of minutes.","expect":"5"}
+{"id":"t03","task":"After a 20% discount an item costs 80 yuan. What was the original price? Output just the number.","expect":"100"}
+{"id":"t04","task":"3 * 7 = ?","expect":"21"}
+{"id":"t05","task":"9.11 和 9.9 哪个大？只输出大的那个数。","expect":"9.9"}
+{"id":"t06","task":"12 的平方根是多少？保留两位小数。","expect":"3.46"}
+{"id":"t07","task":"100 的 15% 是多少？","expect":"15"}
+{"id":"t08","task":"2 的 10 次方是多少？","expect":"1024"}
+{"id":"t09","task":"把 0.5 写成分数。","expect":"1/2"}
+{"id":"t10","task":"英文单词 strawberry 里有几个字母 r？只输出数字。","expect":"3"}
+{"id":"t11","task":"1 公里等于多少米？只输出数字。","expect":"1000"}
+{"id":"t12","task":"二进制 1011 等于十进制多少？只输出数字。","expect":"11"}
+{"id":"t13","task":"标准大气压下水的沸点是多少摄氏度？只输出数字。","expect":"100"}
+{"id":"t14","task":"英文单词 quick 有几个字母？只输出数字。","expect":"5"}
+{"id":"t15","task":"如果今天是星期三，三天后是星期几？","expect":"六"}
+{"id":"t16","task":"8! / 6! = ?","expect":"56"}
+{"id":"t17","task":"1+2+...+10 = ?","expect":"55"}
+{"id":"t18","task":"英语单词 mississippi 里有几个字母 s？只输出数字。","expect":"4"}
+{"id":"t19","task":"圆的半径是 2，π 取 3.14，面积是多少？","expect":"12.56"}
+{"id":"t20","task":"3 个人 3 小时刷 3 面墙，9 个人 9 小时刷几面墙？只输出数字。","expect":"27"}

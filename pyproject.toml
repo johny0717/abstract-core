@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abstractcore"
+version = "0.3.0"
+description = "抽象核 — 跨会话、可开关、会自己长大的人格引擎（活宪法 / 五维档位 / 熵引擎 / 好奇心系统）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "johny0717" }]
+keywords = ["llm", "agent", "persona", "memory", "prompt", "meta-cognition", "rsi"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/johny0717/abstract-core"
+
+[project.scripts]
+abstractcore = "abstractcore.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["abstractcore*"]
+
+[tool.setuptools.package-data]
+abstractcore = ["*.md"]
