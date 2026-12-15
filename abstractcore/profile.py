@@ -1,6 +1,7 @@
 """Archives: memory shards, decay, authorized-directory scanning, profile.md."""
 from __future__ import annotations
 
+import json
 import math
 import os
 import re
@@ -130,17 +131,48 @@ def add_shard(home: Path, fact: str, type_: str = "兴趣", source: str = "",
     return shard
 
 
+def _extract_scan_text(path: Path, raw: str) -> str:
+    """For session JSONL: only keep short human-typed user text blocks, skipping
+    injected system prompts and raw JSON structure."""
+    name = path.name.lower()
+    if not (name.endswith(".jsonl") or name.endswith(".jsonl.zstd")):
+        return raw
+    out = []
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(d, dict) or d.get("type") != "user/message":
+            continue
+        data = d.get("data") or {}
+        if str(data.get("role", "")) not in ("user", ""):
+            continue
+        content = data.get("content")
+        if not isinstance(content, list):
+            continue
+        for part in content:
+            if isinstance(part, dict) and part.get("type") == "text":
+                t = str(part.get("text", "")).strip()
+                if 0 < len(t) <= 1500 and not t.startswith("你的"):
+                    out.append(t)
+    return "\n".join(out)
+
+
 def _scan_text(text: str, source: str, prof: dict, hits: dict) -> None:
     low = text.lower()
     for cat, kws in KEYWORD_CATEGORIES.items():
         n = sum(low.count(k.lower()) for k in kws)
         if n:
             hits[cat] = hits.get(cat, 0) + n
-    # taboos: keep the line around the marker
+    # taboos: only short human-readable lines, never raw JSON
     for line in text.splitlines():
         if any(m in line for m in TABOO_MARKERS):
-            frag = line.strip()[:80]
-            if frag:
+            frag = line.strip()
+            if 0 < len(frag) <= 60 and "{" not in frag and '"type"' not in frag:
                 _upsert_in_memory(prof, "雷点", "雷点：" + frag, source, 9999, True, 0.8)
     # interjections
     for w in INTERJECTIONS:
@@ -199,10 +231,12 @@ def scan(home: Path, cfg: dict) -> dict:
             prev = sources.get(key)
             if prev and prev.get("mtime") == stt.st_mtime and prev.get("size") == stt.st_size:
                 continue
-            text = _read_any(path)
+            text = _extract_scan_text(path, _read_any(path))
             if not text:
                 continue
             scanned += 1
+            if len(prof["shards"]) >= 80:
+                break
             hits = {}
             _scan_text(text, key, prof, hits)
             for cat, n in hits.items():
