@@ -257,6 +257,10 @@ def _dispatch(home: Path, cfg: dict, st: dict, text: str) -> str:
         return roleplay.character_cmd(home, cfg, st, arg)
     if c == "旁白":
         return roleplay.narrate(st, arg)
+    if c == "文风":
+        return roleplay.style_cmd(st, arg)
+    if c == "字数":
+        return roleplay.length_cmd(st, arg)
     if c == "跳":
         return roleplay.jump(st, arg)
     if c == "定格":

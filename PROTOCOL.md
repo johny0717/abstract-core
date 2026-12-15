@@ -90,12 +90,14 @@ COLLECT → ATTRIBUTE → PROPOSE → TRIBUNAL → TEST → PROMOTE/REJECT → S
 
 ## 10. 沉浸剧场
 
-`roleplay.active = true` 时 compile 替换为 `[沉浸剧场]` 区块（场景 + 在场角色 + 文风 8 条 + 导演提示 + 剧情事件），输出契约改为「只写 250–500 字中文散文，第二人称，不要 `<skeleton>/<surface>`」。
+`roleplay.active = true` 时 compile 替换为 `[沉浸剧场]` 区块（场景 + 在场角色 + 12 条文风铁律 + 文风/篇幅 + 导演提示 + 剧情事件），输出契约改为「只写约 roleplay.length 字中文散文（默认 480，200–1200），第二人称，3–5 段，不要 `<skeleton>/<surface>`」。
 
 - 场景：`name｜location｜time｜weather｜mood｜tension`（3 个内置 + 可自定义）
 - 角色卡：`name / identity / voice / desire / secret / relation`（`characters.json`）
+- 文风：`电影感 / 冷硬 / 文艺 / 武侠 / 赛博`（`roleplay.style`）
+- 篇幅：`roleplay.length` 200–1200，默认 480
 - 剧情事件：`P = (chaos/100)^1.5 × 0.35`，7 种
-- 指令：`剧场` / `剧场 关` / `场景` / `角色` / `旁白` / `跳` / `定格` / `回顾`
+- 指令：`剧场` / `剧场 关` / `场景` / `角色` / `旁白` / `跳` / `定格` / `回顾` / `文风` / `字数`
 
 ## 11. 刹车
 

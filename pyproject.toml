@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "abstractcore"
-version = "0.3.0"
+version = "0.5.0"
 description = "抽象核 — 跨会话、可开关、会自己长大的人格引擎（活宪法 / 五维档位 / 熵引擎 / 好奇心系统）"
 readme = "README.md"
 requires-python = ">=3.10"

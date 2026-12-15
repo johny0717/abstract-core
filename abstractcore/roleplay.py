@@ -160,6 +160,31 @@ def character_cmd(home: Path, cfg: dict, st: dict, arg: str) -> str:
     return "用法：#抽象 角色 / 角色 换 <名> / 角色 新 名字；身份；说话方式；想要；秘密；关系"
 
 
+def style_cmd(st: dict, arg: str) -> str:
+    rp = _rp(st)
+    arg = arg.strip()
+    if not arg:
+        return "当前文风：%s\n可选：%s" % (rp.get("style", "电影感"), " / ".join(defaults.RP_STYLES))
+    if arg in defaults.RP_STYLES:
+        rp["style"] = arg
+        _rp_log(st, "文风 → " + arg)
+        return "文风 → %s：%s" % (arg, defaults.RP_STYLES[arg])
+    return "可选文风：" + " / ".join(defaults.RP_STYLES)
+
+
+def length_cmd(st: dict, arg: str) -> str:
+    rp = _rp(st)
+    arg = arg.strip()
+    try:
+        n = int(arg)
+    except ValueError:
+        return "当前篇幅：约 %s 字/回合（3-5 段）。用法：#抽象 字数 800" % rp.get("length", 480)
+    n = max(200, min(1200, n))
+    rp["length"] = n
+    _rp_log(st, "篇幅 → 每回合约 %d 字" % n)
+    return "篇幅 → 每回合约 %d 字，分 3-5 段。" % n
+
+
 def narrate(st: dict, text: str) -> str:
     rp = _rp(st)
     rp["note"] = (rp.get("note", "") + " " + text).strip() if text else ""
@@ -233,6 +258,10 @@ def render_block(home: Path, cfg: dict, st: dict, rng: random.Random) -> str:
     lines = []
     lines.append("[沉浸剧场 · 本轮优先级最高]")
     lines.append(defaults.RP_STYLE)
+    style = rp.get("style") or "电影感"
+    lines.append("")
+    lines.append("【文风】%s：%s" % (style, defaults.RP_STYLES.get(style, "")))
+    lines.append("【篇幅】约 %s 字，分 3-5 段。" % int(rp.get("length", 480)))
     lines.append("")
     lines.append("【场景】%s" % scene.get("name", ""))
     lines.append("地点：%s" % scene.get("location", ""))

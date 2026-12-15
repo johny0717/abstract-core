@@ -183,6 +183,17 @@ class TestRoleplay(Base):
         p = theater.compile_prompt(self.home, "x")
         self.assertNotIn("[沉浸剧场", p)
 
+    def test_style_and_length(self):
+        commands.handle(self.home, "#抽象 剧场")
+        out = commands.handle(self.home, "#抽象 文风 冷硬")
+        self.assertIn("冷硬", out)
+        out = commands.handle(self.home, "#抽象 字数 800")
+        self.assertIn("800", out)
+        p = theater.compile_prompt(self.home, "我往里走")
+        self.assertIn("【文风】冷硬", p)
+        self.assertIn("约 800 字", p)
+        self.assertIn("【篇幅】", p)
+
 
 class TestTribunal(Base):
     def test_formula(self):
