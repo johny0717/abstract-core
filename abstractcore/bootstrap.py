@@ -39,6 +39,9 @@ def init(home: Path) -> Path:
     if not (home / "collection.md").exists():
         store.write_text(home / "collection.md", defaults.COLLECTION_HEADER + "\n")
 
+    if not (home / "characters.json").exists():
+        store.write_json(home / "characters.json", [dict(c) for c in defaults.RP_CHARACTERS])
+
     # copy the shipped eval set if the repo layout is present
     seed_eval = Path(__file__).resolve().parent.parent / "tasks" / "eval_20.jsonl"
     eval_dst = home / "tasks" / "eval_20.jsonl"

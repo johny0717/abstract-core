@@ -1,0 +1,92 @@
+{
+  "persona_version": 1,
+  "mode": "日常",
+  "dial": null,
+  "vector": null,
+  "chaos": null,
+  "rng_seed": null,
+  "rng_counter": 0,
+  "undo": [],
+  "session": {
+    "locked": false,
+    "only_once": null,
+    "quiet_until": 0,
+    "skin": null,
+    "mutation": null,
+    "wild_until_turn": null,
+    "wild_until_ts": null
+  },
+  "daily": {
+    "date": "2026-12-15",
+    "egg_used": 0,
+    "blindbox_used": 0,
+    "guess_used": 0,
+    "challenge_used": 0,
+    "sign": null,
+    "challenge": null
+  },
+  "explore": {
+    "domains": [],
+    "achievements": [],
+    "shards_revealed": [],
+    "quotes": [],
+    "insight": 0,
+    "guess_correct": 0,
+    "guess_wrong": 0,
+    "pending_guess": null,
+    "guess_days": []
+  },
+  "streak": {
+    "days": 1,
+    "best": 1,
+    "last_day": "2026-12-15"
+  },
+  "stats": {
+    "turns": 1,
+    "calm": 0,
+    "events": 0,
+    "feedback": []
+  },
+  "level": 1,
+  "xp": 1,
+  "last": {
+    "ts": "2026-12-15T08:53:40",
+    "mode": "roleplay",
+    "scene": "雾港码头 · 凌晨",
+    "vector": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "label": "沉浸剧场",
+    "chaos": 30,
+    "event": null,
+    "meme": null,
+    "seed": null,
+    "rules": [
+      "RP"
+    ],
+    "auto_down": []
+  },
+  "meme": {
+    "last_id": null,
+    "week": ""
+  },
+  "roleplay": {
+    "active": true,
+    "scene": {
+      "id": "s2",
+      "name": "雾港码头 · 凌晨",
+      "location": "三号码头，锈掉的吊机下面停着几个集装箱，海风把雾吹成一团一团",
+      "time": "04:10",
+      "weather": "浓雾",
+      "mood": "柴油、海水、冷铁",
+      "tension": 6
+    },
+    "active_char": "沈青禾",
+    "note": "",
+    "log": []
+  }
+}

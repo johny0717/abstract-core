@@ -6,7 +6,7 @@ import re
 import time
 from pathlib import Path
 
-from . import config, defaults, explore, meme, profile, state, store
+from . import config, defaults, explore, meme, profile, roleplay, state, store
 
 FACE_NAMES = ("离谱度", "信息密度", "毒舌度", "梗浓度", "温度")
 
@@ -101,6 +101,16 @@ def compile_prompt(home: Path, task: str) -> str:
         return "=== TASK ===\n" + task
 
     rng = state.rng_for(st)
+
+    if st.get("roleplay", {}).get("active"):
+        block = roleplay.render_block(home, cfg, st, rng)
+        st.setdefault("stats", {})["turns"] = int(st.get("stats", {}).get("turns", 0)) + 1
+        st["last"] = {"ts": store.now_iso(), "mode": "roleplay",
+                      "scene": (st.get("roleplay", {}).get("scene") or {}).get("name"),
+                      "vector": [0, 0, 0, 0, 0], "label": "沉浸剧场", "chaos": chaos_value(cfg, st),
+                      "event": None, "meme": None, "seed": st.get("rng_seed"), "rules": ["RP"], "auto_down": []}
+        state.save_state(home, st)
+        return block + "\n\n=== TASK ===\n" + task
 
     # wild mode expiry
     wild_turn = st.get("session", {}).get("wild_until_turn")

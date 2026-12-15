@@ -88,7 +88,16 @@ COLLECT → ATTRIBUTE → PROPOSE → TRIBUNAL → TEST → PROMOTE/REJECT → S
 - 探索度 = (域 + 成就 + 已揭晓碎片) / (8 + 9 + 30)
 - 9 个成就：first_calm / streak7 / domains10 / quotes5 / chaos100 / first_guess_hit / blindbox_quote / guess3days / first_explain
 
-## 10. 刹车
+## 10. 沉浸剧场
+
+`roleplay.active = true` 时 compile 替换为 `[沉浸剧场]` 区块（场景 + 在场角色 + 文风 8 条 + 导演提示 + 剧情事件），输出契约改为「只写 250–500 字中文散文，第二人称，不要 `<skeleton>/<surface>`」。
+
+- 场景：`name｜location｜time｜weather｜mood｜tension`（3 个内置 + 可自定义）
+- 角色卡：`name / identity / voice / desire / secret / relation`（`characters.json`）
+- 剧情事件：`P = (chaos/100)^1.5 × 0.35`，7 种
+- 指令：`剧场` / `剧场 关` / `场景` / `角色` / `旁白` / `跳` / `定格` / `回顾`
+
+## 11. 刹车
 
 - calm 词 / 自动降档关键词 → 本条 0 档
 - 安静 `N` 分钟 → 无梗无事件

@@ -103,6 +103,39 @@ python -m abstractcore.cli compile "你的任务"
 
 ---
 
+## 沉浸剧场（角色扮演模式）
+
+`#抽象 剧场` 进入沉浸模式：编译出来的 prelude 换成 `[沉浸剧场]` 区块，不再输出 `<skeleton>/<surface>`，模型直接写 250–500 字中文散文（第二人称「你」）。
+
+强制文风：第一句就是画面；五感至少两种；具体名词+动词；角色台词用「」并夹动作；不替「你」做决定；结尾停在动作或一句对话上；禁「作为一个AI / 以下是 / 总之 / 温馨提示」等。
+
+内置 3 个场景 + 3 个角色（`characters.json`，可增删改）：
+
+| 场景 | 在场角色 | 秘密钩子 |
+|---|---|---|
+| 夜航书店 · 雨夜（23:40 大雨） | 沈青禾 · 旧书店老板 | 书店是给深夜无处可去的人留的灯；抽屉压着一张旧车票 |
+| 雾港码头 · 凌晨（04:10 浓雾） | 陆沉 · 私家侦探 | 旧案的失踪者是他曾经最信任的人 |
+| 霓虹修理铺 · 停电夜（22:15） | 阿澈 · 义体技师 | 给大公司做过黑活，在躲人 |
+
+```bash
+abstractcore cmd "#抽象 剧场"              # 进入（自动配场景 + 在场角色）
+abstractcore cmd "#抽象 场景"              # 看当前场景
+abstractcore cmd "#抽象 场景 随机"          # 换一个内置场景
+abstractcore cmd "#抽象 场景 老茶馆|二楼雅座|14:00|晴|茶香|6"
+abstractcore cmd "#抽象 角色"              # 角色列表
+abstractcore cmd "#抽象 角色 新 小二；茶楼跑堂；话多；攒钱；其实是卧底；刚认识"
+abstractcore cmd "#抽象 角色 换 陆沉"
+abstractcore cmd "#抽象 旁白 有人在外面敲门"  # 导演提示，下一轮生效
+abstractcore cmd "#抽象 跳 凌晨三点"        # 时间跳跃
+abstractcore cmd "#抽象 定格 他说完就低头擦杯子"  # 名场面 → collection.md
+abstractcore cmd "#抽象 回顾"              # 最近 12 条剧场记录
+abstractcore cmd "#抽象 剧场 关"            # 退出，回到抽象/普通模式
+```
+
+剧场模式下，熵引擎换成 7 种剧情事件（环境突变 / 新角色登场 / 秘密泄露 / 时间跳跃 / 感官特写 / 情感升温 / 意外访客），概率 `P = (chaos/100)^1.5 × 0.35`，由 `#抽象 7` / `#抽象 狂野 开` 控制。
+
+---
+
 ## 数据文件（默认 `~/.dsh/abstract-core/`）
 
 | 文件 | 内容 |
@@ -159,7 +192,7 @@ abstractcore rollback
 
 ```bash
 python -m unittest discover -s tests -v
-# 19 tests, 0 deps
+# 20 tests, 0 deps
 ```
 
 ---

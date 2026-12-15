@@ -4,7 +4,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from . import config, defaults, explore, profile, state, store, theater
+from . import config, defaults, explore, profile, roleplay, state, store, theater
 
 
 def _snapshot(st: dict) -> None:
@@ -246,6 +246,23 @@ def _dispatch(home: Path, cfg: dict, st: dict, text: str) -> str:
         return explore.weekly_report(home, cfg, st)
     if c == "模式":
         return "模式：工作 / 日常 / 深夜 / 狂欢\n当前：" + str(st.get("mode", "日常"))
+
+    if c == "剧场":
+        if arg in ("关", "off", "退出"):
+            return roleplay.exit_(st)
+        return roleplay.enter(home, cfg, st, state.rng_for(st))
+    if c == "场景":
+        return roleplay.scene_cmd(home, cfg, st, arg, state.rng_for(st))
+    if c == "角色":
+        return roleplay.character_cmd(home, cfg, st, arg)
+    if c == "旁白":
+        return roleplay.narrate(st, arg)
+    if c == "跳":
+        return roleplay.jump(st, arg)
+    if c == "定格":
+        return roleplay.freeze(home, st, arg)
+    if c == "回顾":
+        return roleplay.recap(st)
     if c in ("帮助", "help", "?"):
         return defaults.HELP_TEXT
 

@@ -1,0 +1,69 @@
+{
+  "persona_version": 1,
+  "mode": "日常",
+  "dial": null,
+  "vector": null,
+  "chaos": null,
+  "rng_seed": null,
+  "rng_counter": 0,
+  "undo": [],
+  "session": {
+    "locked": false,
+    "only_once": null,
+    "quiet_until": 0,
+    "skin": {
+      "name": "论文腔",
+      "turns": 1
+    },
+    "mutation": null,
+    "wild_until_turn": null,
+    "wild_until_ts": null
+  },
+  "daily": {
+    "date": "2026-12-15",
+    "egg_used": 0,
+    "blindbox_used": 1,
+    "guess_used": 0,
+    "challenge_used": 0,
+    "sign": {
+      "date": "2026-12-15",
+      "theme": "哲学系相声演员",
+      "domain": "游戏副本",
+      "word": "离谱",
+      "lucky": "宜：早睡  忌：再刷一条",
+      "text": "今日主题：哲学系相声演员 ｜ 幸运比喻域：游戏副本 ｜ 幸运词：离谱 ｜ 宜：早睡  忌：再刷一条"
+    },
+    "challenge": null
+  },
+  "explore": {
+    "domains": [],
+    "achievements": [],
+    "shards_revealed": [],
+    "quotes": [],
+    "insight": 0,
+    "guess_correct": 0,
+    "guess_wrong": 0,
+    "pending_guess": null,
+    "guess_days": [
+      "2026-12-15"
+    ]
+  },
+  "streak": {
+    "days": 1,
+    "best": 1,
+    "last_day": "2026-12-15"
+  },
+  "stats": {
+    "turns": 0,
+    "calm": 0,
+    "events": 0,
+    "feedback": []
+  },
+  "level": 1,
+  "xp": 1,
+  "last": null,
+  "meme": {
+    "last_id": null,
+    "week": ""
+  }
+}

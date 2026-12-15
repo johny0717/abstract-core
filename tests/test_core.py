@@ -160,6 +160,30 @@ class TestExplore(Base):
         self.assertIn("明天", out)
 
 
+class TestRoleplay(Base):
+    def test_enter_scene_character_narrate_freeze(self):
+        out = commands.handle(self.home, "#抽象 剧场")
+        self.assertIn("沉浸剧场", out)
+        p = theater.compile_prompt(self.home, "我推开门")
+        self.assertIn("[沉浸剧场", p)
+        self.assertIn("【场景】", p)
+        self.assertNotIn("<skeleton>", p)
+        out = commands.handle(self.home, "#抽象 场景 测试茶馆|二楼雅座|14:00|晴|茶香|6")
+        self.assertIn("测试茶馆", out)
+        out = commands.handle(self.home, "#抽象 角色 新 小二；茶楼跑堂；话多；攒钱；其实是卧底；刚认识")
+        self.assertIn("小二", out)
+        commands.handle(self.home, "#抽象 旁白 加快节奏")
+        p = theater.compile_prompt(self.home, "我坐下")
+        self.assertIn("加快节奏", p)
+        out = commands.handle(self.home, "#抽象 定格 他在门边站了很久")
+        self.assertIn("定格", out)
+        self.assertIn("名场面", store.read_text(self.home / "collection.md"))
+        out = commands.handle(self.home, "#抽象 剧场 关")
+        self.assertIn("退出", out)
+        p = theater.compile_prompt(self.home, "x")
+        self.assertNotIn("[沉浸剧场", p)
+
+
 class TestTribunal(Base):
     def test_formula(self):
         self.assertAlmostEqual(tribunal.composite(5, 5, 5, 5), 5.0)

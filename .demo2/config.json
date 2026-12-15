@@ -1,0 +1,128 @@
+{
+  "enabled": true,
+  "crossSession": true,
+  "absurdity": {
+    "preset": "日常",
+    "values": {
+      "离谱度": 3,
+      "信息密度": 7,
+      "毒舌度": 2,
+      "梗浓度": 3,
+      "温度": 5
+    }
+  },
+  "chaos": {
+    "value": 30,
+    "default": 30,
+    "cap": 70,
+    "unlockCap": 100,
+    "unlockTurns": 30,
+    "unlockMinutes": 60
+  },
+  "modes": {
+    "工作": [
+      0,
+      9,
+      0,
+      0,
+      3
+    ],
+    "日常": [
+      3,
+      7,
+      2,
+      3,
+      5
+    ],
+    "深夜": [
+      5,
+      6,
+      3,
+      5,
+      6
+    ],
+    "狂欢": [
+      8,
+      5,
+      6,
+      8,
+      7
+    ]
+  },
+  "modeChaos": {
+    "工作": 10,
+    "日常": 30,
+    "深夜": 45,
+    "狂欢": 80
+  },
+  "events": {
+    "盲盒皮肤": 25,
+    "人格突变": 10,
+    "双答": 15,
+    "押韵挑战": 10,
+    "命运骰": 10,
+    "神秘档案": 15,
+    "梗暴击": 15
+  },
+  "autoDown": {
+    "keywords": [
+      "报错",
+      "紧急",
+      "线上",
+      "看不懂",
+      "正常点",
+      "别闹",
+      "说人话"
+    ],
+    "dropTo": 0
+  },
+  "limits": {
+    "easterEggPerDay": 1,
+    "blindBoxPerDay": 1,
+    "sameMemePerWeek": 2,
+    "mutationMinutes": 60,
+    "quietMinutes": 30
+  },
+  "explore": {
+    "shards": 30,
+    "domains": 8,
+    "achievements": 9
+  },
+  "quietHours": {
+    "enabled": true,
+    "from": "23:00",
+    "to": "07:00",
+    "mode": "深夜"
+  },
+  "allowedDirs": [
+    "~/.dsh/sessions",
+    "~/.dsh/bot",
+    "~/Documents/agent-shared-brain"
+  ],
+  "scan": {
+    "maxAgeDays": 90
+  },
+  "loop": {
+    "reviewEveryN": 8,
+    "evalSet": "tasks/eval_20.jsonl",
+    "passDelta": 0.3
+  },
+  "brakes": {
+    "maxAbsurdity": 7,
+    "sameMemePerWeek": 2,
+    "easterEggPerDay": 1
+  },
+  "calmWords": [
+    "正常点",
+    "别闹",
+    "说人话"
+  ],
+  "boostWords": [
+    "继续",
+    "再来点",
+    "笑死"
+  ],
+  "topicRules": {},
+  "explainMode": false,
+  "seed": null
+}
